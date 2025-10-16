@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Amatip{% endblock %}
+    </title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light" data-aos="fade-down">
+      <a class="navbar-brand" href="#" data-aos="zoom-in">AMATIP</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+       <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active" data-aos="fade-right">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item" data-aos="fade-right" data-aos-delay="200">
+            <a class="nav-link" href="{% url 'about' %}">About</a>
+          </li>
+          <li class="nav-item" data-aos="fade-right" data-aos-delay="400">
+            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+          </li>
+          <li class="nav-item" data-aos="fade-right" data-aos-delay="400">
+            <a class="nav-link" href="{% url 'certification' %}">certification</a>
+          </li>
+        </ul>
+      </div> 
+    </nav>
+
+    <!-- Progress Button -->
+    <div id="progress-button" class="progress-button">
+      Progress: <span id="progress-percentage">0%</span>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1200,
+        easing: 'ease-in-out',
+        once: true,
+      });
+
+      // Sticky Navbar
+      window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.classList.add('sticky');
+        } else {
+          navbar.classList.remove('sticky');
+        }
+      });
+
+      // Progress Button Logic
+      document.addEventListener('DOMContentLoaded', () => {
+        const formFields = document.querySelectorAll('input, select, textarea');
+        const progressButton = document.getElementById('progress-percentage');
+
+        if (formFields.length === 0) {
+          console.warn("No form fields found for tracking progress.");
+          return;
+        }
+
+        formFields.forEach((field) => {
+          field.addEventListener('input', () => {
+            const filledFields = Array.from(formFields).filter(
+              (input) => input.type === 'checkbox'
+                ? input.checked
+                : input.value.trim() !== ''
+            );
+            const progress = Math.round(
+              (filledFields.length / formFields.length) * 100
+            );
+            progressButton.textContent = `${progress}%`;
+          });
+        });
+      });
+    </script>
+
+    <div class="container">{% block content %} {% endblock %}</div>
+
+  
+  </body>
+</html>

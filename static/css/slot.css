@@ -1,0 +1,252 @@
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container styling */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Header styling */
+h1 {
+    text-align: center;
+    color: #4CAF50;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Table styling for listing */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+table th {
+    background-color: #f4f4f4;
+    color: #333;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+table td {
+    font-size: 14px;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Button styling */
+a, button {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 5px 0;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+a {
+    color: white;
+    background-color: #4CAF50;
+}
+
+a.btn-create {
+    background-color: #008CBA;
+    margin-top: 20px;
+}
+
+a:hover, button:hover {
+    background-color: #333;
+    color: white;
+}
+
+button {
+    color: white;
+    background-color: #f44336;
+    border: none;
+    cursor: pointer;
+}
+
+button.btn-update {
+    background-color: #4CAF50;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+/* Form styling for creation and editing */
+form {
+    margin-top: 20px;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+form input:focus, form select:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+form button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+}
+
+form button:hover {
+    background-color: #333;
+    color: white;
+}
+
+/* Error and success messages */
+.alert {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Footer link styling */
+a.btn-back {
+    margin-top: 20px;
+    background-color: #555;
+    text-decoration: none;
+}
+
+a.btn-back:hover {
+    background-color: #333;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    table, form {
+        font-size: 12px;
+    }
+
+    button, a {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Create button styling */
+.btn-create {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #008CBA; /* Blue */
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    border: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-create:hover {
+    background-color: #005f75; /* Darker blue */
+}
+
+/* Edit button styling */
+.btn-edit {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #4CAF50; /* Green */
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    border: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background-color: #388E3C; /* Darker green */
+}
+
+/* Delete button styling */
+.btn-delete {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #f44336; /* Red */
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    border: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f; /* Darker red */
+}
+
+
+button:focus, a:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+

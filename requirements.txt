@@ -1,0 +1,6 @@
+django
+stripe
+paypalrestsdk
+boto3
+python-dotenv
+gunicorn

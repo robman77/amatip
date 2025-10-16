@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certification AMATIP</title>
+  
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-section {
+      background-image: url('{% static 'img/hero.webp' %}');
+      background-size: cover;
+      background-position: center;
+      color: black;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .cta-button {
+      background-color: #ff0055;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .cta-button:hover {
+      background-color: #e6004d;
+      color: #fff;
+    }
+    .faq .accordion-button {
+      background-color: #000;
+      color: #fff;
+    }
+
+
+    footer {
+      background-color: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid">
+   <!-- Logo -->
+ 
+   <a class="navbar-brand" href="#">
+       <img src="{% static 'img/logo.jpg' %}" alt="Amatip Logo" width="30" height="30" style="border-radius: 50px;">
+       Amatip Digital Box
+   </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#">Advertise on Amatip</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Resources</a>
+        </li>
+      </ul>
+      <div class="d-flex">
+        <a href="/login" class="btn btn-login">Log in</a>
+        <a href="/get-started" class="btn btn-get-started">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Section 1: Hero -->
+<div class="hero-section">
+  <h1>Empower Your Digital Journey with Certification</h1>
+  <p>Showcase your expertise in managing digital operations and scale your business with confidence.</p>
+  <a href="/register" class="cta-button">Register Now</a>
+</div>
+
+<!-- Section 2: Why Get Certified -->
+<section class="container py-5">
+  <h2 class="text-center">Why Choose Amatip Digital Box Certification?</h2>
+  <div class="row mt-4">
+    <div class="col-md-6 section-image-left">
+      <img src="{% static 'img/entrepreneurs.webp' %}" alt="Entrepreneurs" class="img-fluid">
+      <div class="text-content">
+        <h3>For Entrepreneurs</h3>
+        <p>Gain a competitive edge with skills to streamline operations, increase revenue, and build lasting customer relationships.</p>
+      </div>
+    </div>
+    <div class="col-md-6 section-image-right">
+      <div class="text-content">
+        <h3>For Agencies</h3>
+        <p>Enhance your credibility and open new opportunities with proven expertise in all-in-one digital platforms.</p>
+      </div>
+      <img src="{% static 'img/agencies.webp' %}" alt="Agencies" class="img-fluid">
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: About the Exam -->
+<section class="container py-5 bg-light">
+  <h2 class="text-center">Your Path to Certification</h2>
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <img src="{% static 'img/exam.webp' %}" alt="Exam Process" class="img-fluid">
+    </div>
+    <div class="col-md-6">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">Exam Duration: 2 hours</li>
+        <li class="list-group-item">Mode: Online and proctored</li>
+        <li class="list-group-item">Requirement: One year of experience in digital business management</li>
+      </ul>
+      <div class="text-center mt-3">
+        <a href="/exam-details" class="cta-button">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Study Resources -->
+<section class="container py-5">
+  <h2 class="text-center">Prepare to Excel</h2>
+  <div class="row mt-4">
+    <div class="col-md-6 text-center">
+      <h4>Study Guide</h4>
+      <p>Learn the fundamentals of digital business management and how to scale your operations.</p>
+      <a href="/download-study-guide" class="cta-button">Download Now</a>
+    </div>
+    <div class="col-md-6 text-center">
+      <h4>Practice Test</h4>
+      <p>Assess your readiness with a mock exam that mimics the actual certification test.</p>
+      <a href="/practice-test" class="cta-button">Try Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Testimonials -->
+<section class="container py-5 bg-light">
+  <h2 class="text-center">What Certified Professionals Say</h2>
+  <div class="row mt-4">
+    <div class="col-md-6 testimonial">
+      <blockquote class="blockquote">
+        <p>"Amatip Certification gave me the tools to simplify my operations and triple my revenue."</p>
+        <footer class="blockquote-footer">Toyin s., Entrepreneur</footer>
+      </blockquote>
+    </div>
+    <div class="col-md-6 testimonial">
+      <blockquote class="blockquote">
+        <p>"Becoming certified helped our agency gain client trust and scale faster."</p>
+        <footer class="blockquote-footer">Gospel A., Digital Strategist</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: FAQ -->
+<section class="container py-5">
+  <h2 class="text-center">Your Questions, Answered</h2>
+  <div class="accordion mt-4" id="faq">
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq1">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+          What is the exam process?
+        </button>
+      </h2>
+      <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="faq1">
+        <div class="accordion-body">
+          The exam is conducted online, proctored for security, and designed to test your expertise in digital operations.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq2">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+          What topics are covered?
+        </button>
+      </h2>
+      <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2">
+        <div class="accordion-body">
+          The exam covers tools integration, growth strategies, and customer engagement.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Footer -->
+<footer>
+  <p>Join a Global Network of Certified Professionals</p>
+  <a href="/register" class="cta-button">Register Now</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

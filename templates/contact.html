@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact AMATIP</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            animation: fadeBackground 10s infinite alternate;
+            transition: background 2s ease-in-out;
+            color: #333;
+        }
+
+        /* Background Fade Effect */
+        @keyframes fadeBackground {
+            0% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            50% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            100% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+        }
+
+        /* Contact Container Styling */
+        .contact-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        h1, h2 {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: purple;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            color: #ffffff;
+        }
+
+        /* Form Input Styling */
+        .form-control, .form-select {
+            border: 1px solid #ddd;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Contact Links */
+        ul li a {
+            color: purple;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        ul li a:hover {
+            color: #ff0000;
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contact Page Container -->
+    <div class="container py-5">
+        <div class="contact-container mx-auto" data-aos="fade-up">
+            <!-- Page Title -->
+            <h1 class="text-center mb-4 text-bg" style="color: #800080">Contact AMATIP</h1>
+            <p class="text-muted text-center mb-5" data-aos="fade-right">
+                Whether you're seeking IT solutions, training, or recruitment services, AMATIP is here to help you succeed. Reach out to us today and let’s start building together!
+            </p>
+
+            <!-- Contact Information -->
+            <h2 class="text-secondary" data-aos="fade-left">Our Contact Information</h2>
+            <ul class="list-unstyled fs-5 text-muted mb-4">
+                <li data-aos="fade-right">📧 Email: <a href="mailto:info@amatip.co.uk">info@amatip.co.uk</a></li>
+                <li data-aos="fade-left">📞 Phone: <a href="tel:+441234567890">+44 123 456 7890</a></li>
+                <li data-aos="fade-right">🏢 Address: AMATIP IT, Innovation Park, London, UK</li>
+            </ul>
+
+            <!-- Contact Form -->
+            <h2 class="text-secondary mt-5" data-aos="fade-up">Send Us a Message</h2>
+            <form action="/handle_contact/" method="POST" class="needs-validation" novalidate>
+                {% csrf_token %}
+                <div class="mb-3" data-aos="fade-right">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Full Name" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="mb-3" data-aos="fade-left">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Your Email Address" required>
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="mb-3" data-aos="fade-right">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Your Phone Number" required>
+                    <div class="invalid-feedback">Please enter your phone number.</div>
+                </div>
+                <div class="mb-3" data-aos="fade-left">
+                    <label for="service" class="form-label">Service of Interest</label>
+                    <select class="form-select" id="service" name="service">
+                        <option value="custom_software">Custom Software Development</option>
+                        <option value="training">IT Training</option>
+                        <option value="recruitment">IT Recruitment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="mb-3" data-aos="fade-right">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                    <div class="invalid-feedback">Please write a message.</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100" data-aos="fade-up">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        // Form Validation
+        (function () {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+</body>
+</html>

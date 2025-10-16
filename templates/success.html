@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+
+{% if message %}
+<div id="message" class="message {{ status }}">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="container">
+    <h1>Payment Successful!</h1>
+    <p>Your payment has been successfully processed. Thank you for your purchase.</p>
+    <a href="/signup/" class="next-button">Next</a>
+</div>
+{% endblock %}

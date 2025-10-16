@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Amatip Digital Box</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            animation: fadeBackground 10s infinite alternate;
+            transition: background 2s ease-in-out;
+        }
+
+        /* Background Fade Effect */
+        @keyframes fadeBackground {
+            0% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            50% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            100% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-card h2 {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Input and Button Styles */
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+            border-color: #9370DB;
+        }
+
+        .btn-primary {
+            background-color:purple;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        /* Links */
+        .text-center a {
+            color: purple;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .text-center a:hover {
+            color: #333;
+        }
+
+        /* Message Box */
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 3s ease;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Flash Message -->
+            {% if message %}
+            <div id="message" class="message {{ status }}">
+                {{ message }}
+            </div>
+            {% endif %}
+            
+            <!-- Login Form -->
+            <h2 class="text-center mb-4" style="color: #800080;">Login</h2>
+            <form action="/signin/" method="POST">
+                {% csrf_token %}
+                <label for="identifier">Email or Username</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="identifier"
+                    name="email"  
+                    placeholder="Enter email or username"
+                    required
+                >
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                    <label class="form-check-label" for="remember">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <!-- Links -->
+            <p class="text-center mt-3">
+                <a href="/subscribe">Register</a> | <a href="/forgot-password">Forgot Password?</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        // Fade out the message box after 3 seconds
+        setTimeout(() => {
+            const message = document.getElementById('message');
+            if (message) {
+                message.style.opacity = '0';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

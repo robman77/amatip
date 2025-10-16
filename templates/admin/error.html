@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/slot.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>An Error Occurred</h1>
+        <p class="alert alert-error">{{ error_message }}</p>
+        <a href="{% url 'list_meeting_slot' %}" class="btn-back">Back to Meeting Slots</a>
+    </div>
+</body>
+</html>

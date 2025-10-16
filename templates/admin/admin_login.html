@@ -1,0 +1,139 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-position: center;
+            background-image: url("{% static 'img/amtip-image.webp' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+          }
+        .bg-image {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-card h2 {
+            margin-bottom: 1.5rem;
+        }
+
+       
+        .btn-primary {
+            background-color: black;
+            border-color: black;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            border-color: #333;
+        }
+
+        
+    
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            opacity: 1; /* Fully visible initially */
+            transition: opacity 3s ease; /* Smooth transition over 3 seconds */
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    // Array of background images
+    const bgImages = [
+    'url("../static/img/amatip.jpg")',
+    'url("../static/img/background2.jpg")',
+    'url("../static/img/background3.jpg")',
+    'url("../static/img/background4.jpg")'
+];
+
+
+    // Randomize background image
+    const bgIndex = Math.floor(Math.random() * bgImages.length);
+    document.write(`<div class="bg-image" style="background-image: ${bgImages[bgIndex]}">`);
+</script>
+
+
+
+
+    <div class="login-card">
+        {% if message %}
+        <div id="message" class="message {{ status }}">
+            {{ message }}
+        </div>
+        {% endif %}
+        <h2 class="text-center">ADMIN</h2>
+        <form action="/admin_signin/" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+        <p class="text-center mt-3">
+            <a href="/">Home</a> | <a href="/forgot-password">Forgot Password?</a>
+        </p>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js">
+
+
+setTimeout(() => {
+    const message = document.querySelector('.message');
+    if (message) {
+        message.style.opacity = '0';
+    }
+}, 3000);
+
+</script>
+
+</body>
+</html>

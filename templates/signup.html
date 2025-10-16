@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    {% if message %}
+    <div id="message" class="message {{ status }}">
+        {{ message }}
+    </div>
+    {% endif %}
+
+
+    <h1>Sign Up</h1>
+
+
+    <form action="/register/" method="POST">
+        {% csrf_token %}
+
+        <!-- Email Field -->
+        <div class="form-group">
+            <label for="email">Email Address (Required):</label>
+            <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+        </div>
+
+        <!-- Username Field -->
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <!-- Password Field with Eye Toggle -->
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <div class="password-container">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+               
+            </div>
+        </div>
+
+        <!-- Confirm Password Field with Eye Toggle -->
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password:</label>
+            <div class="password-container">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+               
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-button">Sign Up</button>
+        <p>Already have an account? <a href="/login/"> Go to login</a></p>
+    </form>
+</div>
+
+<script>
+    function togglePassword(fieldId, eyeId) {
+        const passwordField = document.getElementById(fieldId);
+        const eyeIcon = document.getElementById(eyeId);
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            eyeIcon.textContent = "🙈"; // Change icon to "hide" mode
+        } else {
+            passwordField.type = "password";
+            eyeIcon.textContent = "👁️"; // Change icon back to "show" mode
+        }
+    }
+
+    setTimeout(() => {
+        const messageElement = document.getElementById("message");
+        if (messageElement) {
+            messageElement.style.opacity = "0"; // Start fading out
+        }
+    }, 5000);
+</script>
+
+<style>
+    .password-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .password-container input {
+        flex: 1;
+        padding-right: 40px; /* Space for the eye toggle button */
+    }
+    
+    .eye-toggle {
+        position: absolute;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        outline: none;
+        color: #007bff;
+    }
+    
+    .eye-toggle:focus {
+        outline: none;
+    }
+
+    .message {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        text-align: center;
+        opacity: 1; /* Fully visible initially */
+        transition: opacity 3s ease; /* Smooth transition over 3 seconds */
+    }
+    .message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+</style>
+{% endblock %}

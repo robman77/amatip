@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule a meeting{% endblock %}
+
+{% block content %}
+
+{% if message %}
+<div id="message" class="message {{ status }}">
+    {{ message }}
+</div>
+{% endif %}
+
+<div class="container">
+
+
+    <h1>Schedule Meeting</h1>
+
+   
+    <form action="/schedule/" method="POST">
+        {% csrf_token %}
+
+        <!-- Email Field -->
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <h2 data-aos="fade-up">Schedule Your Meeting</h2>
+        <div class="form-group" data-aos="fade-right">
+            <label for="meeting_date">Choose Your Preferred Meeting Date and Time (Required):</label>
+            <input type="datetime-local" id="meeting_date" name="meeting_date" required>
+        </div>
+        <div class="form-group" data-aos="fade-left">
+            <label for="time_zone">Time Zone:</label>
+            <select id="time_zone" name="time_zone" required>
+                <option value="auto">Auto-detected</option>
+                <option value="GMT">GMT</option>
+                <option value="EST">EST</option>
+                <option value="PST">PST</option>
+            </select>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-button">Schedule Meeting</button>
+
+       
+    </form>
+</div>
+
+<script>
+
+        // Gradually fade out the message after 5 seconds
+        setTimeout(() => {
+            const messageElement = document.getElementById("message");
+            if (messageElement) {
+                messageElement.style.opacity = "0"; // Start fading out
+            }
+        }, 5000);
+</script>
+
+
+
+<style>
+    .password-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .password-container input {
+        flex: 1;
+        padding-right: 40px; /* Space for the eye toggle button */
+    }
+    
+    .eye-toggle {
+        position: absolute;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        outline: none;
+        color: #007bff;
+    }
+    
+    .eye-toggle:focus {
+        outline: none;
+    }
+    
+    .message {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        text-align: center;
+        opacity: 1; /* Fully visible initially */
+        transition: opacity 3s ease; /* Smooth transition over 3 seconds */
+    }
+    .message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+
+
+
+<script>
+
+
+</script>
+{% endblock %}

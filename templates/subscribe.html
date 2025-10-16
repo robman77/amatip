@@ -1,0 +1,406 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Digital Self Subscription</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            animation: fadeBackground 10s infinite alternate;
+            color: #333;
+        }
+
+        /* Background Fade Effect */
+        @keyframes fadeBackground {
+            0% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            50% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+            100% { background-image: url("{% static 'img/amtip-image 2.webp' %}"); }
+        }
+
+        /* Styling for Sections */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            margin-top: 30px;
+        }
+
+        h1, h2 {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-color: purple;
+            border-color: #9370DB;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            border-color: #333;
+        }
+
+        /* Fade-in for generated links */
+        .alert-success {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Form Field Styling */
+        .form-control, .form-select {
+            border: 1px solid #ddd;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #9370DB;
+            box-shadow: 0 0 8px purple;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+
+
+              /* Message Box */
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 3s ease;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container" data-aos="fade-up">
+        <!-- Message Section -->
+        {% if message %}
+        <div id="message" class="alert {{ status }} text-center">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <!-- Header -->
+        <h1 class="text-center mb-4" style="color: #800080;" data-aos="fade-up">
+            Step into the Future with Your Personalized Digital Self!
+        </h1>
+        <p class="text-center" data-aos="fade-right">
+            Tell Us About You and Pick a Date for Your Customized Setup
+        </p>
+
+        <!-- Form -->
+        <form action="/create_subscription/" method="POST">
+            {% csrf_token %}
+            <!-- Personal Information -->
+            <h2 class="mb-3" data-aos="fade-up">Personal Information</h2>
+            <div class="mb-3" data-aos="fade-right">
+                <label for="full_name" class="form-label">Full Name:</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Full Name" required>
+            </div>
+            <div class="mb-3" data-aos="fade-left">
+                <label for="email" class="form-label">Email Address:</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3" data-aos="fade-right">
+                <label for="phone" class="form-label">Phone Number:</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+44 123 456 7890" required>
+            </div>
+            <div class="mb-3" data-aos="fade-right">
+                <label for="user_name" class="form-label">Select username:</label>
+                <input type="text" class="form-control" id="user_name" name="user_name" placeholder="username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+
+                <label for="confirm_password" class="form-label">Confirm Password:</label>
+                <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required onchange="validatePasswords()">
+
+            </div>
+
+        <!-- Profile Link -->
+        <h2 class="mb-3" data-aos="fade-up">Profile Link Generator</h2>
+
+        <div class="mb-3" data-aos="fade-right">
+            <label for="profile_link" class="form-label">Choose Link Type:</label>
+            <select class="form-select" id="profile_link" name="profile_link" onchange="generateProfileLink()">
+                <option value="generate">Generate Link</option>
+                <option value="custom">Custom Link</option>
+            </select>
+        </div>
+
+        <!-- Input for custom link (hidden by default) -->
+        <div class="mb-3" id="custom_link_input" style="display: none;" data-aos="fade-up">
+            <label for="custom_profile_link" class="form-label">Enter Custom Name:</label>
+            <input
+                type="text"
+                class="form-control"
+                id="custom_profile_link"
+                name="custom_profile_link"
+                placeholder="Enter your custom name"
+                oninput="updateCustomLink()"
+            />
+        </div>
+
+        <!-- Display Generated Link -->
+        <div id="generated_link_container" class="alert alert-success mt-3" style="display: none;" data-aos="fade-up">
+            <strong>Generated Profile Link:</strong>
+            <a id="generated_link" href="#" target="_blank"></a>
+        </div>
+
+
+
+    
+    
+            <!-- Goals and Interests -->
+            <h2 class="mb-3">Goals and Interests</h2>
+            <div class="mb-3" data-aos="fade-right">
+                <label for="goals" class="form-label">What would you like to achieve with your Digital Self? (Required):</label>
+                <select class="form-select" id="goals" name="goals" required>
+                    <option value="career_growth">Career Growth</option>
+                    <option value="business_development">Business Development</option>
+                    <option value="passive_income">Passive Income</option>
+                    <option value="personal_branding">Personal Branding</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" class="form-control mt-2" id="custom_goal" name="custom_goal" placeholder="Other (please specify)">
+            </div>
+            <div class="mb-3" data-aos="fade-left">
+                <label class="form-label">What tools or features are most important to you? (Select all that apply):</label>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="monetization" name="features" value="Monetization Tools">
+                    <label for="monetization" class="form-check-label">Monetization Tools</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="ai_insights" name="features" value="AI-Powered Insights">
+                    <label for="ai_insights" class="form-check-label">AI-Powered Insights</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="content_management" name="features" value="Content Management">
+                    <label for="content_management" class="form-check-label">Content Management</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="career_planning" name="features" value="Career Planning">
+                    <label for="career_planning" class="form-check-label">Career Planning</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="networking" name="features" value="Networking Opportunities">
+                    <label for="networking" class="form-check-label">Networking Opportunities</label>
+                </div>
+                <input type="text" class="form-control mt-2" id="custom_feature" name="custom_feature" placeholder="Other (please specify)">
+            </div>
+    
+            <!-- Subscription Plan -->
+            <h2 class="mb-3" data-aos="fade-up">Subscription Plan</h2>
+            <p data-aos="fade-right"><strong>Subscription Package:</strong> Pre-selected at £29/month for 2 years (70% discount).</p>
+    
+            <!-- Terms & Conditions -->
+            <div class="mb-3 form-check" data-aos="fade-up">
+                <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                <label for="terms" class="form-check-label">I agree to the Terms & Conditions and understand the cancellation policy.</label>
+            </div>
+            <div class="mb-3 form-check" data-aos="fade-right">
+                <input type="checkbox" class="form-check-input" id="money_back" name="money_back" required>
+                <label for="money_back" class="form-check-label">I understand the 30-day money-back guarantee and the requirements to cancel.</label>
+            </div>
+    
+            <!-- Calendar Date and Time Picker -->
+                <!-- Schedule Your Setup Date -->
+                <div class="mb-3" data-aos="fade-left">
+                    <label for="meeting_slot" class="form-label">Choose a Meeting Slot:</label>
+                    <select class="form-select" id="meeting_slot" name="meeting_slot" required>
+                        <option value="" disabled selected>Loading meeting slots...</option>
+                    </select>
+                </div>
+    
+    
+
+            <!-- Terms and Conditions -->
+            <div class="mb-3 form-check" data-aos="fade-left">
+                <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                <label for="terms" class="form-check-label">
+                    I agree to the Terms & Conditions.
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+  <!-- Submit Button -->
+  <button type="submit" class="btn btn-primary w-100" onclick="return validatePasswords()">Subscribe and Schedule</button>
+
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        const BASE_URL = 'http://127.0.0.1:8000';
+
+        async function loadMeetingSlots() {
+            try {
+                const response = await fetch(`${BASE_URL}/get_meeting_slots/`);
+                if (!response.ok) {
+                    throw new Error("Failed to fetch meeting slots");
+                }
+                const data = await response.json();
+    
+                const meetingSlotSelect = document.getElementById('meeting_slot');
+                meetingSlotSelect.innerHTML = ""; // Clear existing options
+    
+                if (data.meeting_slots && data.meeting_slots.length > 0) {
+                    data.meeting_slots.forEach(slot => {
+                        const option = document.createElement('option');
+                        option.value = slot.id;
+                        option.textContent = `${slot.date} at ${slot.time} (${slot.timezone})`;
+                        meetingSlotSelect.appendChild(option);
+                    });
+                } else {
+                    const option = document.createElement('option');
+                    option.value = "";
+                    option.textContent = "No meeting slots available";
+                    option.disabled = true;
+                    meetingSlotSelect.appendChild(option);
+                }
+            } catch (error) {
+                console.error("Error loading meeting slots:", error);
+                const meetingSlotSelect = document.getElementById('meeting_slot');
+                meetingSlotSelect.innerHTML = ""; // Clear existing options
+                const option = document.createElement('option');
+                option.value = "";
+                option.textContent = "Error loading meeting slots";
+                option.disabled = true;
+                meetingSlotSelect.appendChild(option);
+            }
+        }
+    
+        // Load meeting slots on page load
+        document.addEventListener("DOMContentLoaded", loadMeetingSlots);
+    
+    
+
+        // Profile Link Generator
+        function generateProfileLink() {
+            const profileOption = document.getElementById('profile_link').value;
+            const customLinkInput = document.getElementById('custom_link_input');
+            const linkContainer = document.getElementById('generated_link_container');
+            const linkElement = document.getElementById('generated_link');
+            const userName = document.querySelector('input[name="user_name"]').value.trim();
+        
+            let generatedLink = '';
+        
+            // Show or hide the custom input field
+            if (profileOption === 'custom') {
+                customLinkInput.style.display = 'block';
+                linkContainer.style.display = 'none';
+            } else {
+                customLinkInput.style.display = 'none';
+            
+                // Generate the link using the username
+                if (userName) {
+                    generatedLink = `https://${userName}.amatip.com`;
+                } else {
+                    alert('Please enter a username to generate the link.');
+                }
+            
+                // Update the display
+                linkElement.href = generatedLink;
+                linkElement.textContent = generatedLink;
+                linkContainer.style.display = generatedLink ? 'block' : 'none';
+            }
+        }
+
+        // Update generated link when the user enters a custom link
+        function updateCustomLink() {
+            const customName = document.getElementById('custom_profile_link').value.trim();
+            const linkContainer = document.getElementById('generated_link_container');
+            const linkElement = document.getElementById('generated_link');
+        
+            if (customName) {
+                const customLink = `https://${customName}.amatip.com`;
+                linkElement.href = customLink;
+                linkElement.textContent = customLink;
+                linkContainer.style.display = 'block';
+            } else {
+                linkContainer.style.display = 'none';
+            }
+        }
+
+
+
+
+        
+    const passwordField = document.getElementById('password');
+    const confirmPasswordField = document.getElementById('confirm_password');
+    const errorMessage = document.getElementById('password-error');
+    const submitButton = document.getElementById('submit-button');
+
+    function validatePasswords() {
+        const password = passwordField.value;
+        const confirmPassword = confirmPasswordField.value;
+
+        if (password === confirmPassword && password !== '') {
+            errorMessage.style.display = 'none';
+            submitButton.disabled = false; // Enable the submit button
+        } else {
+            errorMessage.style.display = 'block';
+            submitButton.disabled = true; // Disable the submit button
+        }
+    }
+
+    // Add event listeners to validate in real time
+    passwordField.addEventListener('input', validatePasswords);
+    confirmPasswordField.addEventListener('input', validatePasswords);
+
+
+
+    setTimeout(() => {
+        const message = document.querySelector('.message');
+        if (message) {
+            message.style.opacity = '0';
+        }
+    }, 3000);
+
+
+    </script>
+</body>
+</html>

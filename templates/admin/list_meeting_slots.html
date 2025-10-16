@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Slots</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/slot.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Meeting Slots</h1>
+
+      <!-- Edit and Delete Buttons in Table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Slot ID</th>
+            <th>Time</th>
+            <th>Time Zone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for slot in meeting_slots %}
+          <tr>
+            <td>{{ slot.id }}</td>
+            <td>{{ slot.time }}</td>
+            <td>{{ slot.time_zone }}</td>
+            <td>
+              <!-- Edit Button -->
+              <a
+                href="{% url 'edit_meeting_slot' slot.id %}"
+                class="btn-edit"
+                >Edit</a
+              >
+
+              <!-- Delete Button -->
+              <a
+                href="{% url 'delete_meeting_slot' slot.id %}"
+                class="btn-delete"
+                >Delete</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <a href="{% url 'create_meeting_slot' %}" class="btn-create"
+        >Create New Slot</a
+      >
+    </div>
+  </body>
+</html>
